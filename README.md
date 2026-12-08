@@ -6,3 +6,36 @@ Stage 2 — Attention & Long-Context Management: Protects critical instructions 
 Stage 3 — Alignment & Structured Prompting: Enforces consistent, repeatable responses through role framing, few-shot examples, and Chain-of-Thought rules.
 Stage 4 — Anti-Hallucination & RAG Grounding: Connects the assistant to verified external knowledge sources and validates reliability through a zero-fabrication stress test.
 Stage 5 — Multimodal Synthesis: Combines text reasoning, grounded sources, and image understanding/generation inside a single unified pipeline
+## System Architecture
+
+```mermaid
+flowchart TD
+    User([User Input: Text / Images]) --> M1
+
+    subgraph Stage1["Stage 1: Foundations & Pre-Flight Guardrails"]
+        M1["Module 1: Tokenizer X-Ray & Trap Detector"]
+        M1 -->|4+ Digit Math / Char Count| Tool["Deterministic Python Calculator / String Tool"]
+        M1 -->|Safe Input| Emb["Semantic Embeddings & Temperature Control"]
+    end
+
+    subgraph Stage2["Stage 2: Attention & Context Management"]
+        Emb --> Attn["Self-Attention & Lost-in-the-Middle Guardrail"]
+    end
+
+    subgraph Stage3["Stage 3: Alignment & Prompt Engineering"]
+        Attn --> Prompt["Structured System Prompt (Role + Few-Shot + CoT)"]
+    end
+
+    subgraph Stage4["Stage 4: Anti-Hallucination & Grounding"]
+        Prompt --> RAG["RAG Retriever & Verified Knowledge Base"]
+        RAG -->|No Verified Source| Fallback["Safe Abstention / Request Clarification"]
+    end
+
+    subgraph Stage5["Stage 5: Multimodal Synthesis"]
+        RAG -->|Grounded Context| MM["Text + Vision Reasoning & Output Generator"]
+        Tool --> MM
+    end
+
+    MM --> Response([Verified Grounded Response])
+    Fallback --> Response
+```
